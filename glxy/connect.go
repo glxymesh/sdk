@@ -58,12 +58,14 @@ func (c *Ctx) DialContext(ctx context.Context, network, address string) (net.Con
 	return &bufferedConn{Conn: conn, r: br}, nil
 }
 
+var listen = net.Listen
+
 // Forward listens on 127.0.0.1 and carries each connection made there to
 // address by way of the egress gateway: for a driver that opens its own
 // sockets and takes no dial hook. It returns the local host:port to give the
 // driver; the listener closes when the call ends.
 func (c *Ctx) Forward(address string) (string, error) {
-	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	ln, err := listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		return "", err
 	}
