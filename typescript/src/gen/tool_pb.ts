@@ -22,7 +22,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tool/v1/tool.proto.
  */
 export const file_tool_v1_tool: GenFile = /*@__PURE__*/
-  fileDesc("ChJ0b29sL3YxL3Rvb2wucHJvdG8SB3Rvb2wudjEigAEKDVNlY3JldEJpbmRpbmcSDAoEbmFtZRgBIAEoCRINCgVob3N0cxgCIAMoCRIhCgRtb2RlGAMgASgOMhMudG9vbC52MS5TZWNyZXRNb2RlEg4KBmhlYWRlchgEIAEoCRINCgVxdWVyeRgFIAEoCRIQCghhcHByb3ZlZBgGIAEoCCKWAgoLSHR0cFJlcXVlc3QSDgoGbWV0aG9kGAEgASgJEgsKA3VybBgCIAEoCRIuCgVxdWVyeRgDIAMoCzIfLnRvb2wudjEuSHR0cFJlcXVlc3QuUXVlcnlFbnRyeRIyCgdoZWFkZXJzGAQgAygLMiEudG9vbC52MS5IdHRwUmVxdWVzdC5IZWFkZXJzRW50cnkSEQoJYm9keV9qc29uGAUgASgJEhUKDXJlc3BvbnNlX3BpY2sYBiABKAkaLAoKUXVlcnlFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBGi4KDEhlYWRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIkcKC1NlcnZlckVudHJ5Eg0KBWVudHJ5GAEgASgJEg0KBWJ1aWxkGAIgASgJEgwKBHBvcnQYAyABKAUSDAoEcGF0aBgEIAEoCSKmBAoIVG9vbFNwZWMSDAoEbmFtZRgBIAEoCRINCgV0aXRsZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIbCgRraW5kGAQgASgOMg0udG9vbC52MS5LaW5kEhEKCXJlYWRfb25seRgFIAEoCBIZChFpbnB1dF9zY2hlbWFfanNvbhgGIAEoCRIsCg1vdXRwdXRfZm9ybWF0GAcgASgOMhUudG9vbC52MS5PdXRwdXRGb3JtYXQSEQoJb3V0cHV0X2FzGAggASgJEhUKDW5ldHdvcmtfYWxsb3cYCSADKAkSJwoHc2VjcmV0cxgKIAMoCzIWLnRvb2wudjEuU2VjcmV0QmluZGluZxISCgp0aW1lb3V0X21zGAsgASgFEhEKCW1lbW9yeV9tYhgMIAEoBRIiCgRodHRwGA0gASgLMhQudG9vbC52MS5IdHRwUmVxdWVzdBIkCgZzZXJ2ZXIYDiABKAsyFC50b29sLnYxLlNlcnZlckVudHJ5EiEKBnNlcnZlZBgPIAMoCzIRLnRvb2wudjEuVG9vbFNwZWMSFwoPbmV0d29ya19jb25uZWN0GBAgAygJEjoKDW5ldHdvcmtfdHJ1c3QYESADKAsyIy50b29sLnYxLlRvb2xTcGVjLk5ldHdvcmtUcnVzdEVudHJ5GjMKEU5ldHdvcmtUcnVzdEVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiWwoOU2VydmVySWRlbnRpdHkSDQoFdGl0bGUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSEwoLd2Vic2l0ZV91cmwYAyABKAkSEAoIaWNvbl91cmwYBCABKAki+QEKCE1hbmlmZXN0EgsKA29yZxgBIAEoCRIPCgdwcm9qZWN0GAIgASgJEhsKBGxhbmcYAyABKA4yDS50b29sLnYxLkxhbmcSEAoIcmV2aXNpb24YBCABKAMSFQoNc291cmNlX3NoYTI1NhgFIAEoCRInCgZzZXJ2ZXIYBiABKAsyFy50b29sLnYxLlNlcnZlcklkZW50aXR5EiAKBXRvb2xzGAcgAygLMhEudG9vbC52MS5Ub29sU3BlYxIQCghidWlsdGlucxgIIAMoCRIsCghidWlsdF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiSgoGQ2FsbGVyEgsKA29yZxgBIAEoCRIPCgdwcm9qZWN0GAIgASgJEg8KB3VzZXJfaWQYAyABKAkSEQoJY2xpZW50X2lkGAQgASgJIqkBCgtJbnZva2VFdmVudBIPCgdjYWxsX2lkGAEgASgJEgwKBHRvb2wYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkSHwoGY2FsbGVyGAQgASgLMg8udG9vbC52MS5DYWxsZXISLAoIZGVhZGxpbmUYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhQKDGVncmVzc190b2tlbhgGIAEoCSJRCgdMb2dMaW5lEiYKAmF0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBINCgVsZXZlbBgCIAEoCRIPCgdtZXNzYWdlGAMgASgJIpoBCgxJbnZva2VSZXN1bHQSEwoLcmVzdWx0X2pzb24YASABKAkSJgoKZXJyb3Jfa2luZBgCIAEoDjISLnRvb2wudjEuRXJyb3JLaW5kEhUKDWVycm9yX21lc3NhZ2UYAyABKAkSHgoEbG9ncxgEIAMoCzIQLnRvb2wudjEuTG9nTGluZRIWCg5sb2dzX3RydW5jYXRlZBgFIAEoCCKkAQoLRWdyZXNzR3JhbnQSDwoHY2FsbF9pZBgBIAEoCRILCgNvcmcYAiABKAkSDwoHcHJvamVjdBgDIAEoCRIMCgR0b29sGAQgASgJEhkKEW1hbmlmZXN0X3JldmlzaW9uGAUgASgDEi4KCmV4cGlyZXNfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXRyYWNlGAcgASgIIiUKC0V4ZWNSZXF1ZXN0EhYKDmFyZ3VtZW50c19qc29uGAEgASgJIsECCg1FZ3Jlc3NSZXF1ZXN0EiYKAmF0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIMCgRob3N0GAIgASgJEg4KBm1ldGhvZBgDIAEoCRIOCgZzdGF0dXMYBCABKAUSEQoJYnl0ZXNfb3V0GAUgASgDEhAKCGJ5dGVzX2luGAYgASgDEhMKC2R1cmF0aW9uX21zGAcgASgFEikKCGRlY2lzaW9uGAggASgOMhcudG9vbC52MS5FZ3Jlc3NEZWNpc2lvbhILCgN1cmwYCSABKAkSIAoHaGVhZGVycxgKIAMoCzIPLnRvb2wudjEuSGVhZGVyEg4KBmFuc3dlchgLIAEoCRInCg5hbnN3ZXJfaGVhZGVycxgMIAMoCzIPLnRvb2wudjEuSGVhZGVyEg0KBWVycm9yGA0gASgJIjcKC0VncmVzc1RyYWNlEigKCHJlcXVlc3RzGAEgAygLMhYudG9vbC52MS5FZ3Jlc3NSZXF1ZXN0Il0KCkV4ZWNSZXN1bHQSJQoGcmVzdWx0GAEgASgLMhUudG9vbC52MS5JbnZva2VSZXN1bHQSKAoIcmVxdWVzdHMYAiADKAsyFi50b29sLnYxLkVncmVzc1JlcXVlc3QiJQoGSGVhZGVyEgwKBG5hbWUYASABKAkSDQoFdmFsdWUYAiABKAkiKgoLU2VjcmV0VmFsdWUSDAoEbmFtZRgBIAEoCRINCgV2YWx1ZRgCIAEoCSJbCgxGZXRjaFJlcXVlc3QSDgoGbWV0aG9kGAEgASgJEgsKA3VybBgCIAEoCRIgCgdoZWFkZXJzGAMgAygLMg8udG9vbC52MS5IZWFkZXISDAoEYm9keRgEIAEoDCKJAQoNRmV0Y2hSZXNwb25zZRIOCgZzdGF0dXMYASABKAUSIAoHaGVhZGVycxgCIAMoCzIPLnRvb2wudjEuSGVhZGVyEgwKBGJvZHkYAyABKAwSKQoIZGVjaXNpb24YBCABKA4yFy50b29sLnYxLkVncmVzc0RlY2lzaW9uEg0KBWVycm9yGAUgASgJKmEKBEtpbmQSFAoQS0lORF9VTlNQRUNJRklFRBAAEg0KCUtJTkRfSFRUUBABEhEKDUtJTkRfRlVOQ1RJT04QAhIPCgtLSU5EX1NFUlZFUhADEhAKDEtJTkRfQlVJTFRJThAEKkkKBExhbmcSFAoQTEFOR19VTlNQRUNJRklFRBAAEgsKB0xBTkdfR08QARINCglMQU5HX05PREUQAhIPCgtMQU5HX1BZVEhPThADKnUKDE91dHB1dEZvcm1hdBIdChlPVVRQVVRfRk9STUFUX1VOU1BFQ0lGSUVEEAASFgoST1VUUFVUX0ZPUk1BVF9UT09OEAESFgoST1VUUFVUX0ZPUk1BVF9KU09OEAISFgoST1VUUFVUX0ZPUk1BVF9URVhUEAMqWgoKU2VjcmV0TW9kZRIbChdTRUNSRVRfTU9ERV9VTlNQRUNJRklFRBAAEhYKElNFQ1JFVF9NT0RFX0VHUkVTUxABEhcKE1NFQ1JFVF9NT0RFX1BBU1NfSU4QAipSCglFcnJvcktpbmQSGgoWRVJST1JfS0lORF9VTlNQRUNJRklFRBAAEhMKD0VSUk9SX0tJTkRfVE9PTBABEhQKEEVSUk9SX0tJTkRfQ1JBU0gQAir9AQoORWdyZXNzRGVjaXNpb24SHwobRUdSRVNTX0RFQ0lTSU9OX1VOU1BFQ0lGSUVEEAASGwoXRUdSRVNTX0RFQ0lTSU9OX0FMTE9XRUQQARIkCiBFR1JFU1NfREVDSVNJT05fSE9TVF9OT1RfQUxMT1dFRBACEiMKH0VHUkVTU19ERUNJU0lPTl9QUklWQVRFX0FERFJFU1MQAxInCiNFR1JFU1NfREVDSVNJT05fS0VZX09OX1VOQk9VTkRfSE9TVBAEEh0KGUVHUkVTU19ERUNJU0lPTl9UT09fTEFSR0UQBRIaChZFR1JFU1NfREVDSVNJT05fRkFJTEVEEAZCIVofZ2x4eW1lc2guY29tL2dlbi90b29sL3YxO3Rvb2x2MWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("ChJ0b29sL3YxL3Rvb2wucHJvdG8SB3Rvb2wudjEigAEKDVNlY3JldEJpbmRpbmcSDAoEbmFtZRgBIAEoCRINCgVob3N0cxgCIAMoCRIhCgRtb2RlGAMgASgOMhMudG9vbC52MS5TZWNyZXRNb2RlEg4KBmhlYWRlchgEIAEoCRINCgVxdWVyeRgFIAEoCRIQCghhcHByb3ZlZBgGIAEoCCKWAgoLSHR0cFJlcXVlc3QSDgoGbWV0aG9kGAEgASgJEgsKA3VybBgCIAEoCRIuCgVxdWVyeRgDIAMoCzIfLnRvb2wudjEuSHR0cFJlcXVlc3QuUXVlcnlFbnRyeRIyCgdoZWFkZXJzGAQgAygLMiEudG9vbC52MS5IdHRwUmVxdWVzdC5IZWFkZXJzRW50cnkSEQoJYm9keV9qc29uGAUgASgJEhUKDXJlc3BvbnNlX3BpY2sYBiABKAkaLAoKUXVlcnlFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBGi4KDEhlYWRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIkcKC1NlcnZlckVudHJ5Eg0KBWVudHJ5GAEgASgJEg0KBWJ1aWxkGAIgASgJEgwKBHBvcnQYAyABKAUSDAoEcGF0aBgEIAEoCSK1BAoIVG9vbFNwZWMSDAoEbmFtZRgBIAEoCRINCgV0aXRsZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIbCgRraW5kGAQgASgOMg0udG9vbC52MS5LaW5kEhEKCXJlYWRfb25seRgFIAEoCBIZChFpbnB1dF9zY2hlbWFfanNvbhgGIAEoCRIsCg1vdXRwdXRfZm9ybWF0GAcgASgOMhUudG9vbC52MS5PdXRwdXRGb3JtYXQSEQoJb3V0cHV0X2FzGAggASgJEhUKDW5ldHdvcmtfYWxsb3cYCSADKAkSJwoHc2VjcmV0cxgKIAMoCzIWLnRvb2wudjEuU2VjcmV0QmluZGluZxISCgp0aW1lb3V0X21zGAsgASgFEhEKCW1lbW9yeV9tYhgMIAEoBRIiCgRodHRwGA0gASgLMhQudG9vbC52MS5IdHRwUmVxdWVzdBIkCgZzZXJ2ZXIYDiABKAsyFC50b29sLnYxLlNlcnZlckVudHJ5EiEKBnNlcnZlZBgPIAMoCzIRLnRvb2wudjEuVG9vbFNwZWMSFwoPbmV0d29ya19jb25uZWN0GBAgAygJEjoKDW5ldHdvcmtfdHJ1c3QYESADKAsyIy50b29sLnYxLlRvb2xTcGVjLk5ldHdvcmtUcnVzdEVudHJ5Eg0KBWdyb3VwGBIgASgJGjMKEU5ldHdvcmtUcnVzdEVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiWwoOU2VydmVySWRlbnRpdHkSDQoFdGl0bGUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSEwoLd2Vic2l0ZV91cmwYAyABKAkSEAoIaWNvbl91cmwYBCABKAkinQIKCE1hbmlmZXN0EgsKA29yZxgBIAEoCRIPCgdwcm9qZWN0GAIgASgJEhsKBGxhbmcYAyABKA4yDS50b29sLnYxLkxhbmcSEAoIcmV2aXNpb24YBCABKAMSFQoNc291cmNlX3NoYTI1NhgFIAEoCRInCgZzZXJ2ZXIYBiABKAsyFy50b29sLnYxLlNlcnZlcklkZW50aXR5EiAKBXRvb2xzGAcgAygLMhEudG9vbC52MS5Ub29sU3BlYxIQCghidWlsdGlucxgIIAMoCRIsCghidWlsdF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIgoGZ3JvdXBzGAogAygLMhIudG9vbC52MS5Ub29sR3JvdXAiPQoJVG9vbEdyb3VwEgwKBG5hbWUYASABKAkSDQoFdGl0bGUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkiSgoGQ2FsbGVyEgsKA29yZxgBIAEoCRIPCgdwcm9qZWN0GAIgASgJEg8KB3VzZXJfaWQYAyABKAkSEQoJY2xpZW50X2lkGAQgASgJIqkBCgtJbnZva2VFdmVudBIPCgdjYWxsX2lkGAEgASgJEgwKBHRvb2wYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkSHwoGY2FsbGVyGAQgASgLMg8udG9vbC52MS5DYWxsZXISLAoIZGVhZGxpbmUYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhQKDGVncmVzc190b2tlbhgGIAEoCSJRCgdMb2dMaW5lEiYKAmF0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBINCgVsZXZlbBgCIAEoCRIPCgdtZXNzYWdlGAMgASgJIpoBCgxJbnZva2VSZXN1bHQSEwoLcmVzdWx0X2pzb24YASABKAkSJgoKZXJyb3Jfa2luZBgCIAEoDjISLnRvb2wudjEuRXJyb3JLaW5kEhUKDWVycm9yX21lc3NhZ2UYAyABKAkSHgoEbG9ncxgEIAMoCzIQLnRvb2wudjEuTG9nTGluZRIWCg5sb2dzX3RydW5jYXRlZBgFIAEoCCKkAQoLRWdyZXNzR3JhbnQSDwoHY2FsbF9pZBgBIAEoCRILCgNvcmcYAiABKAkSDwoHcHJvamVjdBgDIAEoCRIMCgR0b29sGAQgASgJEhkKEW1hbmlmZXN0X3JldmlzaW9uGAUgASgDEi4KCmV4cGlyZXNfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXRyYWNlGAcgASgIIiUKC0V4ZWNSZXF1ZXN0EhYKDmFyZ3VtZW50c19qc29uGAEgASgJIsECCg1FZ3Jlc3NSZXF1ZXN0EiYKAmF0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIMCgRob3N0GAIgASgJEg4KBm1ldGhvZBgDIAEoCRIOCgZzdGF0dXMYBCABKAUSEQoJYnl0ZXNfb3V0GAUgASgDEhAKCGJ5dGVzX2luGAYgASgDEhMKC2R1cmF0aW9uX21zGAcgASgFEikKCGRlY2lzaW9uGAggASgOMhcudG9vbC52MS5FZ3Jlc3NEZWNpc2lvbhILCgN1cmwYCSABKAkSIAoHaGVhZGVycxgKIAMoCzIPLnRvb2wudjEuSGVhZGVyEg4KBmFuc3dlchgLIAEoCRInCg5hbnN3ZXJfaGVhZGVycxgMIAMoCzIPLnRvb2wudjEuSGVhZGVyEg0KBWVycm9yGA0gASgJIjcKC0VncmVzc1RyYWNlEigKCHJlcXVlc3RzGAEgAygLMhYudG9vbC52MS5FZ3Jlc3NSZXF1ZXN0Il0KCkV4ZWNSZXN1bHQSJQoGcmVzdWx0GAEgASgLMhUudG9vbC52MS5JbnZva2VSZXN1bHQSKAoIcmVxdWVzdHMYAiADKAsyFi50b29sLnYxLkVncmVzc1JlcXVlc3QiJQoGSGVhZGVyEgwKBG5hbWUYASABKAkSDQoFdmFsdWUYAiABKAkiKgoLU2VjcmV0VmFsdWUSDAoEbmFtZRgBIAEoCRINCgV2YWx1ZRgCIAEoCSJbCgxGZXRjaFJlcXVlc3QSDgoGbWV0aG9kGAEgASgJEgsKA3VybBgCIAEoCRIgCgdoZWFkZXJzGAMgAygLMg8udG9vbC52MS5IZWFkZXISDAoEYm9keRgEIAEoDCKJAQoNRmV0Y2hSZXNwb25zZRIOCgZzdGF0dXMYASABKAUSIAoHaGVhZGVycxgCIAMoCzIPLnRvb2wudjEuSGVhZGVyEgwKBGJvZHkYAyABKAwSKQoIZGVjaXNpb24YBCABKA4yFy50b29sLnYxLkVncmVzc0RlY2lzaW9uEg0KBWVycm9yGAUgASgJKmEKBEtpbmQSFAoQS0lORF9VTlNQRUNJRklFRBAAEg0KCUtJTkRfSFRUUBABEhEKDUtJTkRfRlVOQ1RJT04QAhIPCgtLSU5EX1NFUlZFUhADEhAKDEtJTkRfQlVJTFRJThAEKkkKBExhbmcSFAoQTEFOR19VTlNQRUNJRklFRBAAEgsKB0xBTkdfR08QARINCglMQU5HX05PREUQAhIPCgtMQU5HX1BZVEhPThADKnUKDE91dHB1dEZvcm1hdBIdChlPVVRQVVRfRk9STUFUX1VOU1BFQ0lGSUVEEAASFgoST1VUUFVUX0ZPUk1BVF9UT09OEAESFgoST1VUUFVUX0ZPUk1BVF9KU09OEAISFgoST1VUUFVUX0ZPUk1BVF9URVhUEAMqWgoKU2VjcmV0TW9kZRIbChdTRUNSRVRfTU9ERV9VTlNQRUNJRklFRBAAEhYKElNFQ1JFVF9NT0RFX0VHUkVTUxABEhcKE1NFQ1JFVF9NT0RFX1BBU1NfSU4QAipSCglFcnJvcktpbmQSGgoWRVJST1JfS0lORF9VTlNQRUNJRklFRBAAEhMKD0VSUk9SX0tJTkRfVE9PTBABEhQKEEVSUk9SX0tJTkRfQ1JBU0gQAir9AQoORWdyZXNzRGVjaXNpb24SHwobRUdSRVNTX0RFQ0lTSU9OX1VOU1BFQ0lGSUVEEAASGwoXRUdSRVNTX0RFQ0lTSU9OX0FMTE9XRUQQARIkCiBFR1JFU1NfREVDSVNJT05fSE9TVF9OT1RfQUxMT1dFRBACEiMKH0VHUkVTU19ERUNJU0lPTl9QUklWQVRFX0FERFJFU1MQAxInCiNFR1JFU1NfREVDSVNJT05fS0VZX09OX1VOQk9VTkRfSE9TVBAEEh0KGUVHUkVTU19ERUNJU0lPTl9UT09fTEFSR0UQBRIaChZFR1JFU1NfREVDSVNJT05fRkFJTEVEEAZCIVofZ2x4eW1lc2guY29tL2dlbi90b29sL3YxO3Rvb2x2MWIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * Where a key may travel and how it is attached. Values are never here: they
@@ -382,6 +382,13 @@ export type ToolSpec = Message<"tool.v1.ToolSpec"> & {
    * @generated from field: map<string, string> network_trust = 17;
    */
   networkTrust: { [key: string]: string };
+
+  /**
+   * The tool's group from tool.yml: a console folder and a search filter.
+   *
+   * @generated from field: string group = 18;
+   */
+  group: string;
 };
 
 /**
@@ -489,6 +496,13 @@ export type ToolSpecJson = {
    * @generated from field: map<string, string> network_trust = 17;
    */
   networkTrust?: { [key: string]: string };
+
+  /**
+   * The tool's group from tool.yml: a console folder and a search filter.
+   *
+   * @generated from field: string group = 18;
+   */
+  group?: string;
 };
 
 /**
@@ -612,6 +626,14 @@ export type Manifest = Message<"tool.v1.Manifest"> & {
    * @generated from field: google.protobuf.Timestamp built_at = 9;
    */
   builtAt?: Timestamp | undefined;
+
+  /**
+   * Every group a tool names, with gx.yml's title and description when it
+   * gives them, sorted by name.
+   *
+   * @generated from field: repeated tool.v1.ToolGroup groups = 10;
+   */
+  groups: ToolGroup[];
 };
 
 /**
@@ -667,6 +689,14 @@ export type ManifestJson = {
    * @generated from field: google.protobuf.Timestamp built_at = 9;
    */
   builtAt?: TimestampJson;
+
+  /**
+   * Every group a tool names, with gx.yml's title and description when it
+   * gives them, sorted by name.
+   *
+   * @generated from field: repeated tool.v1.ToolGroup groups = 10;
+   */
+  groups?: ToolGroupJson[];
 };
 
 /**
@@ -675,6 +705,53 @@ export type ManifestJson = {
  */
 export const ManifestSchema: GenMessage<Manifest, {jsonType: ManifestJson}> = /*@__PURE__*/
   messageDesc(file_tool_v1_tool, 5);
+
+/**
+ * @generated from message tool.v1.ToolGroup
+ */
+export type ToolGroup = Message<"tool.v1.ToolGroup"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string description = 3;
+   */
+  description: string;
+};
+
+/**
+ * @generated from message tool.v1.ToolGroup
+ */
+export type ToolGroupJson = {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name?: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title?: string;
+
+  /**
+   * @generated from field: string description = 3;
+   */
+  description?: string;
+};
+
+/**
+ * Describes the message tool.v1.ToolGroup.
+ * Use `create(ToolGroupSchema)` to create a new message.
+ */
+export const ToolGroupSchema: GenMessage<ToolGroup, {jsonType: ToolGroupJson}> = /*@__PURE__*/
+  messageDesc(file_tool_v1_tool, 6);
 
 /**
  * Who is calling, as code may see it: never an email or a token.
@@ -739,7 +816,7 @@ export type CallerJson = {
  * Use `create(CallerSchema)` to create a new message.
  */
 export const CallerSchema: GenMessage<Caller, {jsonType: CallerJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 6);
+  messageDesc(file_tool_v1_tool, 7);
 
 /**
  * The gateway's Invoke payload to a project's Lambda for one tools/call.
@@ -832,7 +909,7 @@ export type InvokeEventJson = {
  * Use `create(InvokeEventSchema)` to create a new message.
  */
 export const InvokeEventSchema: GenMessage<InvokeEvent, {jsonType: InvokeEventJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 7);
+  messageDesc(file_tool_v1_tool, 8);
 
 /**
  * @generated from message tool.v1.LogLine
@@ -883,7 +960,7 @@ export type LogLineJson = {
  * Use `create(LogLineSchema)` to create a new message.
  */
 export const LogLineSchema: GenMessage<LogLine, {jsonType: LogLineJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 8);
+  messageDesc(file_tool_v1_tool, 9);
 
 /**
  * What the Lambda returns. Logs ride back with the result, so tool Lambdas
@@ -964,7 +1041,7 @@ export type InvokeResultJson = {
  * Use `create(InvokeResultSchema)` to create a new message.
  */
 export const InvokeResultSchema: GenMessage<InvokeResult, {jsonType: InvokeResultJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 9);
+  messageDesc(file_tool_v1_tool, 10);
 
 /**
  * The claims behind an egress token. The egress gateway allows a request only
@@ -1065,7 +1142,7 @@ export type EgressGrantJson = {
  * Use `create(EgressGrantSchema)` to create a new message.
  */
 export const EgressGrantSchema: GenMessage<EgressGrant, {jsonType: EgressGrantJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 10);
+  messageDesc(file_tool_v1_tool, 11);
 
 /**
  * The gateway's request to the egress gateway to run one http tool (T3). The
@@ -1106,7 +1183,7 @@ export type ExecRequestJson = {
  * Use `create(ExecRequestSchema)` to create a new message.
  */
 export const ExecRequestSchema: GenMessage<ExecRequest, {jsonType: ExecRequestJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 11);
+  messageDesc(file_tool_v1_tool, 12);
 
 /**
  * One outside request. The request log keeps fields 1-8 only: no path or
@@ -1279,7 +1356,7 @@ export type EgressRequestJson = {
  * Use `create(EgressRequestSchema)` to create a new message.
  */
 export const EgressRequestSchema: GenMessage<EgressRequest, {jsonType: EgressRequestJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 12);
+  messageDesc(file_tool_v1_tool, 13);
 
 /**
  * A traced call's requests, from GET /trace with the call's egress token.
@@ -1310,7 +1387,7 @@ export type EgressTraceJson = {
  * Use `create(EgressTraceSchema)` to create a new message.
  */
 export const EgressTraceSchema: GenMessage<EgressTrace, {jsonType: EgressTraceJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 13);
+  messageDesc(file_tool_v1_tool, 14);
 
 /**
  * @generated from message tool.v1.ExecResult
@@ -1347,7 +1424,7 @@ export type ExecResultJson = {
  * Use `create(ExecResultSchema)` to create a new message.
  */
 export const ExecResultSchema: GenMessage<ExecResult, {jsonType: ExecResultJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 14);
+  messageDesc(file_tool_v1_tool, 15);
 
 /**
  * @generated from message tool.v1.Header
@@ -1384,7 +1461,7 @@ export type HeaderJson = {
  * Use `create(HeaderSchema)` to create a new message.
  */
 export const HeaderSchema: GenMessage<Header, {jsonType: HeaderJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 15);
+  messageDesc(file_tool_v1_tool, 16);
 
 /**
  * A passed-in key's value, from GET /secret/{name} with the call's egress
@@ -1429,7 +1506,7 @@ export type SecretValueJson = {
  * Use `create(SecretValueSchema)` to create a new message.
  */
 export const SecretValueSchema: GenMessage<SecretValue, {jsonType: SecretValueJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 16);
+  messageDesc(file_tool_v1_tool, 17);
 
 /**
  * A request tool code sends out through the egress gateway (T4a), in protobuf
@@ -1496,7 +1573,7 @@ export type FetchRequestJson = {
  * Use `create(FetchRequestSchema)` to create a new message.
  */
 export const FetchRequestSchema: GenMessage<FetchRequest, {jsonType: FetchRequestJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 17);
+  messageDesc(file_tool_v1_tool, 18);
 
 /**
  * The upstream's answer, or why there is none: a refused or failed request has
@@ -1569,7 +1646,7 @@ export type FetchResponseJson = {
  * Use `create(FetchResponseSchema)` to create a new message.
  */
 export const FetchResponseSchema: GenMessage<FetchResponse, {jsonType: FetchResponseJson}> = /*@__PURE__*/
-  messageDesc(file_tool_v1_tool, 18);
+  messageDesc(file_tool_v1_tool, 19);
 
 /**
  * @generated from enum tool.v1.Kind

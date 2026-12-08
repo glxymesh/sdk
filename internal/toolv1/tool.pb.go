@@ -621,7 +621,9 @@ type ToolSpec struct {
 	// host → the SHA-256 fingerprint of the one HTTPS certificate the egress
 	// gateway accepts from it, for a self-hosted server no public authority
 	// vouches for. Uppercase hex, colon-separated, as spec.Fingerprint writes it.
-	NetworkTrust  map[string]string `protobuf:"bytes,17,rep,name=network_trust,json=networkTrust,proto3" json:"network_trust,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	NetworkTrust map[string]string `protobuf:"bytes,17,rep,name=network_trust,json=networkTrust,proto3" json:"network_trust,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// The tool's group from tool.yml: a console folder and a search filter.
+	Group         string `protobuf:"bytes,18,opt,name=group,proto3" json:"group,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -775,6 +777,13 @@ func (x *ToolSpec) GetNetworkTrust() map[string]string {
 	return nil
 }
 
+func (x *ToolSpec) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
 // What MCP clients show for the project (D29).
 type ServerIdentity struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -847,16 +856,19 @@ func (x *ServerIdentity) GetIconUrl() string {
 // One build of a project: everything the gateway needs to list and route its
 // tools. Revision counts builds; the gateway only moves forward.
 type Manifest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Org           string                 `protobuf:"bytes,1,opt,name=org,proto3" json:"org,omitempty"`
-	Project       string                 `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
-	Lang          Lang                   `protobuf:"varint,3,opt,name=lang,proto3,enum=tool.v1.Lang" json:"lang,omitempty"`
-	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	SourceSha256  string                 `protobuf:"bytes,5,opt,name=source_sha256,json=sourceSha256,proto3" json:"source_sha256,omitempty"` // of the pushed source, so a build can be repeated
-	Server        *ServerIdentity        `protobuf:"bytes,6,opt,name=server,proto3" json:"server,omitempty"`
-	Tools         []*ToolSpec            `protobuf:"bytes,7,rep,name=tools,proto3" json:"tools,omitempty"`
-	Builtins      []string               `protobuf:"bytes,8,rep,name=builtins,proto3" json:"builtins,omitempty"`
-	BuiltAt       *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=built_at,json=builtAt,proto3" json:"built_at,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Org          string                 `protobuf:"bytes,1,opt,name=org,proto3" json:"org,omitempty"`
+	Project      string                 `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	Lang         Lang                   `protobuf:"varint,3,opt,name=lang,proto3,enum=tool.v1.Lang" json:"lang,omitempty"`
+	Revision     int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	SourceSha256 string                 `protobuf:"bytes,5,opt,name=source_sha256,json=sourceSha256,proto3" json:"source_sha256,omitempty"` // of the pushed source, so a build can be repeated
+	Server       *ServerIdentity        `protobuf:"bytes,6,opt,name=server,proto3" json:"server,omitempty"`
+	Tools        []*ToolSpec            `protobuf:"bytes,7,rep,name=tools,proto3" json:"tools,omitempty"`
+	Builtins     []string               `protobuf:"bytes,8,rep,name=builtins,proto3" json:"builtins,omitempty"`
+	BuiltAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=built_at,json=builtAt,proto3" json:"built_at,omitempty"`
+	// Every group a tool names, with gx.yml's title and description when it
+	// gives them, sorted by name.
+	Groups        []*ToolGroup `protobuf:"bytes,10,rep,name=groups,proto3" json:"groups,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -954,6 +966,73 @@ func (x *Manifest) GetBuiltAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Manifest) GetGroups() []*ToolGroup {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+type ToolGroup struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ToolGroup) Reset() {
+	*x = ToolGroup{}
+	mi := &file_tool_v1_tool_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ToolGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ToolGroup) ProtoMessage() {}
+
+func (x *ToolGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_tool_v1_tool_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ToolGroup.ProtoReflect.Descriptor instead.
+func (*ToolGroup) Descriptor() ([]byte, []int) {
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ToolGroup) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ToolGroup) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ToolGroup) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
 // Who is calling, as code may see it: never an email or a token.
 type Caller struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -967,7 +1046,7 @@ type Caller struct {
 
 func (x *Caller) Reset() {
 	*x = Caller{}
-	mi := &file_tool_v1_tool_proto_msgTypes[6]
+	mi := &file_tool_v1_tool_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -979,7 +1058,7 @@ func (x *Caller) String() string {
 func (*Caller) ProtoMessage() {}
 
 func (x *Caller) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[6]
+	mi := &file_tool_v1_tool_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -992,7 +1071,7 @@ func (x *Caller) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Caller.ProtoReflect.Descriptor instead.
 func (*Caller) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{6}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Caller) GetOrg() string {
@@ -1039,7 +1118,7 @@ type InvokeEvent struct {
 
 func (x *InvokeEvent) Reset() {
 	*x = InvokeEvent{}
-	mi := &file_tool_v1_tool_proto_msgTypes[7]
+	mi := &file_tool_v1_tool_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1051,7 +1130,7 @@ func (x *InvokeEvent) String() string {
 func (*InvokeEvent) ProtoMessage() {}
 
 func (x *InvokeEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[7]
+	mi := &file_tool_v1_tool_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1064,7 +1143,7 @@ func (x *InvokeEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvokeEvent.ProtoReflect.Descriptor instead.
 func (*InvokeEvent) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{7}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *InvokeEvent) GetCallId() string {
@@ -1120,7 +1199,7 @@ type LogLine struct {
 
 func (x *LogLine) Reset() {
 	*x = LogLine{}
-	mi := &file_tool_v1_tool_proto_msgTypes[8]
+	mi := &file_tool_v1_tool_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1132,7 +1211,7 @@ func (x *LogLine) String() string {
 func (*LogLine) ProtoMessage() {}
 
 func (x *LogLine) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[8]
+	mi := &file_tool_v1_tool_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1145,7 +1224,7 @@ func (x *LogLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogLine.ProtoReflect.Descriptor instead.
 func (*LogLine) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{8}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *LogLine) GetAt() *timestamppb.Timestamp {
@@ -1184,7 +1263,7 @@ type InvokeResult struct {
 
 func (x *InvokeResult) Reset() {
 	*x = InvokeResult{}
-	mi := &file_tool_v1_tool_proto_msgTypes[9]
+	mi := &file_tool_v1_tool_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1196,7 +1275,7 @@ func (x *InvokeResult) String() string {
 func (*InvokeResult) ProtoMessage() {}
 
 func (x *InvokeResult) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[9]
+	mi := &file_tool_v1_tool_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1209,7 +1288,7 @@ func (x *InvokeResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvokeResult.ProtoReflect.Descriptor instead.
 func (*InvokeResult) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{9}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *InvokeResult) GetResultJson() string {
@@ -1267,7 +1346,7 @@ type EgressGrant struct {
 
 func (x *EgressGrant) Reset() {
 	*x = EgressGrant{}
-	mi := &file_tool_v1_tool_proto_msgTypes[10]
+	mi := &file_tool_v1_tool_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1279,7 +1358,7 @@ func (x *EgressGrant) String() string {
 func (*EgressGrant) ProtoMessage() {}
 
 func (x *EgressGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[10]
+	mi := &file_tool_v1_tool_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1292,7 +1371,7 @@ func (x *EgressGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressGrant.ProtoReflect.Descriptor instead.
 func (*EgressGrant) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{10}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *EgressGrant) GetCallId() string {
@@ -1357,7 +1436,7 @@ type ExecRequest struct {
 
 func (x *ExecRequest) Reset() {
 	*x = ExecRequest{}
-	mi := &file_tool_v1_tool_proto_msgTypes[11]
+	mi := &file_tool_v1_tool_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1369,7 +1448,7 @@ func (x *ExecRequest) String() string {
 func (*ExecRequest) ProtoMessage() {}
 
 func (x *ExecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[11]
+	mi := &file_tool_v1_tool_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1382,7 +1461,7 @@ func (x *ExecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecRequest.ProtoReflect.Descriptor instead.
 func (*ExecRequest) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{11}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ExecRequest) GetArgumentsJson() string {
@@ -1417,7 +1496,7 @@ type EgressRequest struct {
 
 func (x *EgressRequest) Reset() {
 	*x = EgressRequest{}
-	mi := &file_tool_v1_tool_proto_msgTypes[12]
+	mi := &file_tool_v1_tool_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1429,7 +1508,7 @@ func (x *EgressRequest) String() string {
 func (*EgressRequest) ProtoMessage() {}
 
 func (x *EgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[12]
+	mi := &file_tool_v1_tool_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1442,7 +1521,7 @@ func (x *EgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressRequest.ProtoReflect.Descriptor instead.
 func (*EgressRequest) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{12}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *EgressRequest) GetAt() *timestamppb.Timestamp {
@@ -1546,7 +1625,7 @@ type EgressTrace struct {
 
 func (x *EgressTrace) Reset() {
 	*x = EgressTrace{}
-	mi := &file_tool_v1_tool_proto_msgTypes[13]
+	mi := &file_tool_v1_tool_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1558,7 +1637,7 @@ func (x *EgressTrace) String() string {
 func (*EgressTrace) ProtoMessage() {}
 
 func (x *EgressTrace) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[13]
+	mi := &file_tool_v1_tool_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1571,7 +1650,7 @@ func (x *EgressTrace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressTrace.ProtoReflect.Descriptor instead.
 func (*EgressTrace) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{13}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *EgressTrace) GetRequests() []*EgressRequest {
@@ -1591,7 +1670,7 @@ type ExecResult struct {
 
 func (x *ExecResult) Reset() {
 	*x = ExecResult{}
-	mi := &file_tool_v1_tool_proto_msgTypes[14]
+	mi := &file_tool_v1_tool_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1603,7 +1682,7 @@ func (x *ExecResult) String() string {
 func (*ExecResult) ProtoMessage() {}
 
 func (x *ExecResult) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[14]
+	mi := &file_tool_v1_tool_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1616,7 +1695,7 @@ func (x *ExecResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecResult.ProtoReflect.Descriptor instead.
 func (*ExecResult) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{14}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ExecResult) GetResult() *InvokeResult {
@@ -1643,7 +1722,7 @@ type Header struct {
 
 func (x *Header) Reset() {
 	*x = Header{}
-	mi := &file_tool_v1_tool_proto_msgTypes[15]
+	mi := &file_tool_v1_tool_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1655,7 +1734,7 @@ func (x *Header) String() string {
 func (*Header) ProtoMessage() {}
 
 func (x *Header) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[15]
+	mi := &file_tool_v1_tool_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1668,7 +1747,7 @@ func (x *Header) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Header.ProtoReflect.Descriptor instead.
 func (*Header) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{15}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Header) GetName() string {
@@ -1698,7 +1777,7 @@ type SecretValue struct {
 
 func (x *SecretValue) Reset() {
 	*x = SecretValue{}
-	mi := &file_tool_v1_tool_proto_msgTypes[16]
+	mi := &file_tool_v1_tool_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1710,7 +1789,7 @@ func (x *SecretValue) String() string {
 func (*SecretValue) ProtoMessage() {}
 
 func (x *SecretValue) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[16]
+	mi := &file_tool_v1_tool_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1723,7 +1802,7 @@ func (x *SecretValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretValue.ProtoReflect.Descriptor instead.
 func (*SecretValue) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{16}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SecretValue) GetName() string {
@@ -1756,7 +1835,7 @@ type FetchRequest struct {
 
 func (x *FetchRequest) Reset() {
 	*x = FetchRequest{}
-	mi := &file_tool_v1_tool_proto_msgTypes[17]
+	mi := &file_tool_v1_tool_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1768,7 +1847,7 @@ func (x *FetchRequest) String() string {
 func (*FetchRequest) ProtoMessage() {}
 
 func (x *FetchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[17]
+	mi := &file_tool_v1_tool_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1781,7 +1860,7 @@ func (x *FetchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchRequest.ProtoReflect.Descriptor instead.
 func (*FetchRequest) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{17}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *FetchRequest) GetMethod() string {
@@ -1827,7 +1906,7 @@ type FetchResponse struct {
 
 func (x *FetchResponse) Reset() {
 	*x = FetchResponse{}
-	mi := &file_tool_v1_tool_proto_msgTypes[18]
+	mi := &file_tool_v1_tool_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1839,7 +1918,7 @@ func (x *FetchResponse) String() string {
 func (*FetchResponse) ProtoMessage() {}
 
 func (x *FetchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tool_v1_tool_proto_msgTypes[18]
+	mi := &file_tool_v1_tool_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1852,7 +1931,7 @@ func (x *FetchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchResponse.ProtoReflect.Descriptor instead.
 func (*FetchResponse) Descriptor() ([]byte, []int) {
-	return file_tool_v1_tool_proto_rawDescGZIP(), []int{18}
+	return file_tool_v1_tool_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *FetchResponse) GetStatus() int32 {
@@ -1920,7 +1999,7 @@ const file_tool_v1_tool_proto_rawDesc = "" +
 	"\x05entry\x18\x01 \x01(\tR\x05entry\x12\x14\n" +
 	"\x05build\x18\x02 \x01(\tR\x05build\x12\x12\n" +
 	"\x04port\x18\x03 \x01(\x05R\x04port\x12\x12\n" +
-	"\x04path\x18\x04 \x01(\tR\x04path\"\xe5\x05\n" +
+	"\x04path\x18\x04 \x01(\tR\x04path\"\xfb\x05\n" +
 	"\bToolSpec\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
@@ -1940,7 +2019,8 @@ const file_tool_v1_tool_proto_rawDesc = "" +
 	"\x06server\x18\x0e \x01(\v2\x14.tool.v1.ServerEntryR\x06server\x12)\n" +
 	"\x06served\x18\x0f \x03(\v2\x11.tool.v1.ToolSpecR\x06served\x12'\n" +
 	"\x0fnetwork_connect\x18\x10 \x03(\tR\x0enetworkConnect\x12H\n" +
-	"\rnetwork_trust\x18\x11 \x03(\v2#.tool.v1.ToolSpec.NetworkTrustEntryR\fnetworkTrust\x1a?\n" +
+	"\rnetwork_trust\x18\x11 \x03(\v2#.tool.v1.ToolSpec.NetworkTrustEntryR\fnetworkTrust\x12\x14\n" +
+	"\x05group\x18\x12 \x01(\tR\x05group\x1a?\n" +
 	"\x11NetworkTrustEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x84\x01\n" +
@@ -1949,7 +2029,7 @@ const file_tool_v1_tool_proto_rawDesc = "" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1f\n" +
 	"\vwebsite_url\x18\x03 \x01(\tR\n" +
 	"websiteUrl\x12\x19\n" +
-	"\bicon_url\x18\x04 \x01(\tR\aiconUrl\"\xc7\x02\n" +
+	"\bicon_url\x18\x04 \x01(\tR\aiconUrl\"\xf3\x02\n" +
 	"\bManifest\x12\x10\n" +
 	"\x03org\x18\x01 \x01(\tR\x03org\x12\x18\n" +
 	"\aproject\x18\x02 \x01(\tR\aproject\x12!\n" +
@@ -1959,7 +2039,13 @@ const file_tool_v1_tool_proto_rawDesc = "" +
 	"\x06server\x18\x06 \x01(\v2\x17.tool.v1.ServerIdentityR\x06server\x12'\n" +
 	"\x05tools\x18\a \x03(\v2\x11.tool.v1.ToolSpecR\x05tools\x12\x1a\n" +
 	"\bbuiltins\x18\b \x03(\tR\bbuiltins\x125\n" +
-	"\bbuilt_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\abuiltAt\"j\n" +
+	"\bbuilt_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\abuiltAt\x12*\n" +
+	"\x06groups\x18\n" +
+	" \x03(\v2\x12.tool.v1.ToolGroupR\x06groups\"W\n" +
+	"\tToolGroup\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\"j\n" +
 	"\x06Caller\x12\x10\n" +
 	"\x03org\x18\x01 \x01(\tR\x03org\x12\x18\n" +
 	"\aproject\x18\x02 \x01(\tR\aproject\x12\x17\n" +
@@ -2081,7 +2167,7 @@ func file_tool_v1_tool_proto_rawDescGZIP() []byte {
 }
 
 var file_tool_v1_tool_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_tool_v1_tool_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_tool_v1_tool_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_tool_v1_tool_proto_goTypes = []any{
 	(Kind)(0),                     // 0: tool.v1.Kind
 	(Lang)(0),                     // 1: tool.v1.Lang
@@ -2095,60 +2181,62 @@ var file_tool_v1_tool_proto_goTypes = []any{
 	(*ToolSpec)(nil),              // 9: tool.v1.ToolSpec
 	(*ServerIdentity)(nil),        // 10: tool.v1.ServerIdentity
 	(*Manifest)(nil),              // 11: tool.v1.Manifest
-	(*Caller)(nil),                // 12: tool.v1.Caller
-	(*InvokeEvent)(nil),           // 13: tool.v1.InvokeEvent
-	(*LogLine)(nil),               // 14: tool.v1.LogLine
-	(*InvokeResult)(nil),          // 15: tool.v1.InvokeResult
-	(*EgressGrant)(nil),           // 16: tool.v1.EgressGrant
-	(*ExecRequest)(nil),           // 17: tool.v1.ExecRequest
-	(*EgressRequest)(nil),         // 18: tool.v1.EgressRequest
-	(*EgressTrace)(nil),           // 19: tool.v1.EgressTrace
-	(*ExecResult)(nil),            // 20: tool.v1.ExecResult
-	(*Header)(nil),                // 21: tool.v1.Header
-	(*SecretValue)(nil),           // 22: tool.v1.SecretValue
-	(*FetchRequest)(nil),          // 23: tool.v1.FetchRequest
-	(*FetchResponse)(nil),         // 24: tool.v1.FetchResponse
-	nil,                           // 25: tool.v1.HttpRequest.QueryEntry
-	nil,                           // 26: tool.v1.HttpRequest.HeadersEntry
-	nil,                           // 27: tool.v1.ToolSpec.NetworkTrustEntry
-	(*timestamppb.Timestamp)(nil), // 28: google.protobuf.Timestamp
+	(*ToolGroup)(nil),             // 12: tool.v1.ToolGroup
+	(*Caller)(nil),                // 13: tool.v1.Caller
+	(*InvokeEvent)(nil),           // 14: tool.v1.InvokeEvent
+	(*LogLine)(nil),               // 15: tool.v1.LogLine
+	(*InvokeResult)(nil),          // 16: tool.v1.InvokeResult
+	(*EgressGrant)(nil),           // 17: tool.v1.EgressGrant
+	(*ExecRequest)(nil),           // 18: tool.v1.ExecRequest
+	(*EgressRequest)(nil),         // 19: tool.v1.EgressRequest
+	(*EgressTrace)(nil),           // 20: tool.v1.EgressTrace
+	(*ExecResult)(nil),            // 21: tool.v1.ExecResult
+	(*Header)(nil),                // 22: tool.v1.Header
+	(*SecretValue)(nil),           // 23: tool.v1.SecretValue
+	(*FetchRequest)(nil),          // 24: tool.v1.FetchRequest
+	(*FetchResponse)(nil),         // 25: tool.v1.FetchResponse
+	nil,                           // 26: tool.v1.HttpRequest.QueryEntry
+	nil,                           // 27: tool.v1.HttpRequest.HeadersEntry
+	nil,                           // 28: tool.v1.ToolSpec.NetworkTrustEntry
+	(*timestamppb.Timestamp)(nil), // 29: google.protobuf.Timestamp
 }
 var file_tool_v1_tool_proto_depIdxs = []int32{
 	3,  // 0: tool.v1.SecretBinding.mode:type_name -> tool.v1.SecretMode
-	25, // 1: tool.v1.HttpRequest.query:type_name -> tool.v1.HttpRequest.QueryEntry
-	26, // 2: tool.v1.HttpRequest.headers:type_name -> tool.v1.HttpRequest.HeadersEntry
+	26, // 1: tool.v1.HttpRequest.query:type_name -> tool.v1.HttpRequest.QueryEntry
+	27, // 2: tool.v1.HttpRequest.headers:type_name -> tool.v1.HttpRequest.HeadersEntry
 	0,  // 3: tool.v1.ToolSpec.kind:type_name -> tool.v1.Kind
 	2,  // 4: tool.v1.ToolSpec.output_format:type_name -> tool.v1.OutputFormat
 	6,  // 5: tool.v1.ToolSpec.secrets:type_name -> tool.v1.SecretBinding
 	7,  // 6: tool.v1.ToolSpec.http:type_name -> tool.v1.HttpRequest
 	8,  // 7: tool.v1.ToolSpec.server:type_name -> tool.v1.ServerEntry
 	9,  // 8: tool.v1.ToolSpec.served:type_name -> tool.v1.ToolSpec
-	27, // 9: tool.v1.ToolSpec.network_trust:type_name -> tool.v1.ToolSpec.NetworkTrustEntry
+	28, // 9: tool.v1.ToolSpec.network_trust:type_name -> tool.v1.ToolSpec.NetworkTrustEntry
 	1,  // 10: tool.v1.Manifest.lang:type_name -> tool.v1.Lang
 	10, // 11: tool.v1.Manifest.server:type_name -> tool.v1.ServerIdentity
 	9,  // 12: tool.v1.Manifest.tools:type_name -> tool.v1.ToolSpec
-	28, // 13: tool.v1.Manifest.built_at:type_name -> google.protobuf.Timestamp
-	12, // 14: tool.v1.InvokeEvent.caller:type_name -> tool.v1.Caller
-	28, // 15: tool.v1.InvokeEvent.deadline:type_name -> google.protobuf.Timestamp
-	28, // 16: tool.v1.LogLine.at:type_name -> google.protobuf.Timestamp
-	4,  // 17: tool.v1.InvokeResult.error_kind:type_name -> tool.v1.ErrorKind
-	14, // 18: tool.v1.InvokeResult.logs:type_name -> tool.v1.LogLine
-	28, // 19: tool.v1.EgressGrant.expires_at:type_name -> google.protobuf.Timestamp
-	28, // 20: tool.v1.EgressRequest.at:type_name -> google.protobuf.Timestamp
-	5,  // 21: tool.v1.EgressRequest.decision:type_name -> tool.v1.EgressDecision
-	21, // 22: tool.v1.EgressRequest.headers:type_name -> tool.v1.Header
-	21, // 23: tool.v1.EgressRequest.answer_headers:type_name -> tool.v1.Header
-	18, // 24: tool.v1.EgressTrace.requests:type_name -> tool.v1.EgressRequest
-	15, // 25: tool.v1.ExecResult.result:type_name -> tool.v1.InvokeResult
-	18, // 26: tool.v1.ExecResult.requests:type_name -> tool.v1.EgressRequest
-	21, // 27: tool.v1.FetchRequest.headers:type_name -> tool.v1.Header
-	21, // 28: tool.v1.FetchResponse.headers:type_name -> tool.v1.Header
-	5,  // 29: tool.v1.FetchResponse.decision:type_name -> tool.v1.EgressDecision
-	30, // [30:30] is the sub-list for method output_type
-	30, // [30:30] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	29, // 13: tool.v1.Manifest.built_at:type_name -> google.protobuf.Timestamp
+	12, // 14: tool.v1.Manifest.groups:type_name -> tool.v1.ToolGroup
+	13, // 15: tool.v1.InvokeEvent.caller:type_name -> tool.v1.Caller
+	29, // 16: tool.v1.InvokeEvent.deadline:type_name -> google.protobuf.Timestamp
+	29, // 17: tool.v1.LogLine.at:type_name -> google.protobuf.Timestamp
+	4,  // 18: tool.v1.InvokeResult.error_kind:type_name -> tool.v1.ErrorKind
+	15, // 19: tool.v1.InvokeResult.logs:type_name -> tool.v1.LogLine
+	29, // 20: tool.v1.EgressGrant.expires_at:type_name -> google.protobuf.Timestamp
+	29, // 21: tool.v1.EgressRequest.at:type_name -> google.protobuf.Timestamp
+	5,  // 22: tool.v1.EgressRequest.decision:type_name -> tool.v1.EgressDecision
+	22, // 23: tool.v1.EgressRequest.headers:type_name -> tool.v1.Header
+	22, // 24: tool.v1.EgressRequest.answer_headers:type_name -> tool.v1.Header
+	19, // 25: tool.v1.EgressTrace.requests:type_name -> tool.v1.EgressRequest
+	16, // 26: tool.v1.ExecResult.result:type_name -> tool.v1.InvokeResult
+	19, // 27: tool.v1.ExecResult.requests:type_name -> tool.v1.EgressRequest
+	22, // 28: tool.v1.FetchRequest.headers:type_name -> tool.v1.Header
+	22, // 29: tool.v1.FetchResponse.headers:type_name -> tool.v1.Header
+	5,  // 30: tool.v1.FetchResponse.decision:type_name -> tool.v1.EgressDecision
+	31, // [31:31] is the sub-list for method output_type
+	31, // [31:31] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_tool_v1_tool_proto_init() }
@@ -2162,7 +2250,7 @@ func file_tool_v1_tool_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tool_v1_tool_proto_rawDesc), len(file_tool_v1_tool_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   22,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
