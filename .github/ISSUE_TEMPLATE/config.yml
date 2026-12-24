@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/glxymesh/sdk/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue.
+  - name: Help with Glxymesh itself
+    url: https://www.glxymesh.com/contact
+    about: Questions about your account, projects or the hosted platform.
+  - name: Docs
+    url: https://docs.glxymesh.com/reference/sdk/
+    about: The SDK reference and quickstart.
