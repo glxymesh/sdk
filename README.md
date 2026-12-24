@@ -21,9 +21,10 @@ people never add one by hand.
 
 ## Contributing
 
-This repository is published from Glxymesh's main repository, where the SDKs change together
-with the platform they talk to. Issues and pull requests are welcome here; accepted changes are
-applied upstream and arrive with the next release.
+Issues and pull requests are welcome. The SDKs' code is published from Glxymesh's main
+repository, so accepted code changes are applied there with you as the author and come back with
+the next sync. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and reviews, and report
+security problems privately as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

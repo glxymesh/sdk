@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in an SDK doesn't work as documented.
+labels: [bug]
+body:
+  - type: dropdown
+    id: sdk
+    attributes:
+      label: SDK
+      options: [Go, TypeScript, Python]
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      placeholder: e.g. v0.1.0
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest code that shows it
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error or log output
+      render: text
